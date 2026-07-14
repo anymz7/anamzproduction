@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#181818">
+<meta name="format-detection" content="telephone=no">
+<title>ANAMZ Production — Branding & Diseño Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F8F8F8;
+    --bg-alt:#ECECEC;
+    --ink:#181818;
+    --ink-soft:#4A4A47;
+    --sage:#7A8C73;
+    --sage-dark:#5F6E58;
+    --sage-tint:#E7EBE4;
+    --line:rgba(24,24,24,0.09);
+    --line-soft:rgba(24,24,24,0.05);
+    --cream:#FCFBF9;
+    --shadow: 0 1px 2px rgba(24,24,24,0.04), 0 12px 32px -16px rgba(24,24,24,0.12);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
+  html, body{ max-width:100%; overflow-x:hidden; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{ font-family:'Playfair Display', serif; font-weight:500; letter-spacing:-0.01em; }
+  a{ color:inherit; text-decoration:none; }
+  img{max-width:100%; display:block;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  section{ position:relative; }
+  ::selection{ background:var(--sage); color:#fff; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--sage-dark);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition: background .4s var(--ease), padding .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(248,248,248,0.82);
+    backdrop-filter:blur(14px) saturate(1.1);
+    -webkit-backdrop-filter:blur(14px) saturate(1.1);
+    padding:14px 0;
+    border-color:var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-family:'Playfair Display',serif; font-size:20px; letter-spacing:0.02em; font-weight:600; }
+  .logo span{ color:var(--sage-dark); font-style:italic; font-weight:400; }
+  .nav-links{ display:flex; gap:40px; font-size:14px; letter-spacing:0.02em; }
+  .nav-links a{ position:relative; padding-bottom:4px; color:var(--ink-soft); transition:color .3s; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--sage-dark);
+    transition:width .35s var(--ease);
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    font-size:13px; padding:10px 20px; border:1px solid var(--ink); border-radius:100px;
+    transition:all .35s var(--ease);
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--bg); }
+  .burger{ display:none; width:44px; height:44px; position:relative; cursor:pointer; background:none; border:none; flex-shrink:0; }
+  .burger span{ position:absolute; left:11px; right:11px; height:1px; background:var(--ink); transition:all .3s var(--ease); }
+  .burger span:nth-child(1){ top:16px; }
+  .burger span:nth-child(2){ top:22px; }
+  .burger span:nth-child(3){ top:28px; }
+  .burger.open span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--bg); z-index:99;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    transform:translateY(-100%); transition:transform .5s var(--ease);
+    padding:24px; overflow-y:auto;
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{ font-family:'Playfair Display',serif; font-size:26px; padding:12px 20px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; align-items:center; padding-top:120px; padding-bottom:60px;
+  }
+  .hero .wrap{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sage-dark); margin-bottom:24px; font-weight:500;
+  }
+  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--sage-dark); }
+  .hero h1{
+    font-size:clamp(38px, 5.4vw, 68px); line-height:1.06; letter-spacing:-0.02em; max-width:640px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--sage-dark); }
+  .hero p.lead{
+    margin-top:26px; font-size:17px; color:var(--ink-soft); max-width:440px; font-weight:300;
+  }
+  .btn-row{ display:flex; gap:16px; margin-top:38px; flex-wrap:wrap; }
+  .btn{
+    padding:15px 30px; border-radius:100px; font-size:14px; letter-spacing:0.01em; font-weight:500;
+    transition:all .4s var(--ease); display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--ink); color:var(--bg); }
+  .btn-primary:hover{ background:var(--sage-dark); transform:translateY(-2px); box-shadow:0 12px 24px -8px rgba(95,110,88,0.5); }
+  .btn-outline{ border:1px solid var(--ink); color:var(--ink); }
+  .btn-outline:hover{ border-color:var(--sage-dark); color:var(--sage-dark); }
+
+  /* hero collage */
+  .collage{ position:relative; height:480px; }
+  .collage-card{
+    position:absolute; border-radius:18px; box-shadow:var(--shadow); overflow:hidden;
+    display:flex; flex-direction:column; justify-content:flex-end; padding:16px;
+    opacity:0; transform:translateY(24px);
+    animation:cardIn .9s var(--ease) forwards;
+  }
+  .collage-card .tag{ font-size:11px; letter-spacing:0.06em; text-transform:uppercase; opacity:.85; }
+  .collage-card .big{ font-family:'Playfair Display',serif; font-size:15px; margin-top:4px; }
+  .c1{ width:230px; height:290px; top:0; left:20px; background:linear-gradient(155deg,#7A8C73,#5F6E58); color:#F8F8F8; animation-delay:.1s; z-index:3;}
+  .c2{ width:190px; height:190px; top:40px; right:0; background:var(--cream); border:1px solid var(--line); color:var(--ink); animation-delay:.28s; z-index:2;}
+  .c3{ width:210px; height:230px; bottom:0; left:80px; background:var(--ink); color:var(--bg); animation-delay:.42s; z-index:4;}
+  .c4{ width:170px; height:170px; bottom:20px; right:20px; background:var(--bg-alt); border:1px solid var(--line); color:var(--ink); animation-delay:.55s; z-index:1;}
+  @keyframes cardIn{ to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- REVEAL ---------- */
+  /* Visible por defecto: si el JS no carga o el navegador no soporta
+     IntersectionObserver, el contenido NUNCA queda oculto. La animación
+     solo se activa cuando el body tiene la clase .reveal-ready. */
+  [data-reveal]{ opacity:1; transform:none; }
+  [data-reveal="stagger"] > *{ opacity:1; transform:none; }
+
+  body.reveal-ready [data-reveal]{ opacity:0; transform:translateY(28px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+  body.reveal-ready [data-reveal].in-view{ opacity:1; transform:translateY(0); }
+  body.reveal-ready [data-reveal="stagger"] > *{ opacity:0; transform:translateY(20px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  body.reveal-ready [data-reveal="stagger"].in-view > *{ opacity:1; transform:translateY(0); }
+  body.reveal-ready [data-reveal="stagger"].in-view > *:nth-child(1){ transition-delay:.05s; }
+  body.reveal-ready [data-reveal="stagger"].in-view > *:nth-child(2){ transition-delay:.13s; }
+  body.reveal-ready [data-reveal="stagger"].in-view > *:nth-child(3){ transition-delay:.21s; }
+  body.reveal-ready [data-reveal="stagger"].in-view > *:nth-child(4){ transition-delay:.29s; }
+  body.reveal-ready [data-reveal="stagger"].in-view > *:nth-child(5){ transition-delay:.37s; }
+  body.reveal-ready [data-reveal="stagger"].in-view > *:nth-child(6){ transition-delay:.45s; }
+
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-pad{ padding:130px 0; }
+  .kicker{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--sage-dark); font-weight:500; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .kicker::before{ content:''; width:26px; height:1px; background:var(--sage-dark); }
+  .section-title{ font-size:clamp(30px,3.6vw,44px); max-width:620px; }
+  .section-title em{ font-style:italic; color:var(--sage-dark); }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background:var(--bg-alt); }
+  .about .wrap{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px; align-items:start; }
+  .about-mark{
+    font-family:'Playfair Display',serif; font-style:italic; font-size:120px; line-height:1; color:var(--sage);
+    opacity:.5;
+  }
+  .about p{ font-size:17px; color:var(--ink-soft); max-width:560px; margin-top:18px; font-weight:300; }
+  .about p:first-of-type{ margin-top:0; font-size:20px; color:var(--ink); font-weight:400; }
+  .about-signature{ margin-top:34px; font-family:'Playfair Display',serif; font-style:italic; font-size:22px; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{ margin-top:64px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:20px; overflow:hidden; }
+  .service-card{
+    background:var(--bg); padding:40px 34px; transition:background .4s var(--ease);
+    position:relative;
+  }
+  .service-card:hover{ background:var(--cream); }
+  .service-card .icon{
+    width:42px; height:42px; border-radius:10px; background:var(--sage-tint); color:var(--sage-dark);
+    display:flex; align-items:center; justify-content:center; margin-bottom:22px;
+    transition:transform .4s var(--ease), background .4s var(--ease);
+  }
+  .service-card:hover .icon{ transform:translateY(-3px); background:var(--sage); color:#fff; }
+  .service-card h3{ font-size:19px; margin-bottom:14px; }
+  .service-card ul{ list-style:none; font-size:14px; color:var(--ink-soft); }
+  .service-card li{ padding:4px 0; border-top:1px solid var(--line-soft); }
+  .service-card li:first-child{ border-top:none; }
+
+  /* ---------- PROCESS ---------- */
+  .process{ background:var(--ink); color:var(--bg); }
+  .process .kicker, .process .kicker::before{ color:#B7C2AE; background:#B7C2AE; }
+  .process .section-title em{ color:#B7C2AE; }
+  .timeline{ margin-top:70px; position:relative; padding-left:50px; }
+  .timeline-line{
+    position:absolute; left:15px; top:6px; bottom:6px; width:1px; background:rgba(248,248,248,0.14);
+  }
+  .timeline-fill{
+    position:absolute; left:15px; top:6px; width:1px; height:0%; background:var(--sage); transition:height .1s linear;
+  }
+  .step{ position:relative; padding-bottom:56px; }
+  .step:last-child{ padding-bottom:0; }
+  .step-dot{
+    position:absolute; left:-50px; top:2px; width:31px; height:31px; border-radius:50%;
+    border:1px solid rgba(248,248,248,0.25); display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display',serif; font-size:13px; background:var(--ink); transition:border-color .4s, color .4s;
+  }
+  .step.active .step-dot{ border-color:var(--sage); color:var(--sage); }
+  .step h3{ font-size:22px; margin-bottom:8px; }
+  .step p{ color:#B9B9B4; font-size:15px; max-width:440px; font-weight:300; }
+
+  /* ---------- PLANS ---------- */
+  .plans-grid{ margin-top:64px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .plan-card{
+    border:1px solid var(--line); border-radius:20px; padding:40px 32px; background:var(--bg);
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+    display:flex; flex-direction:column;
+  }
+  .plan-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow); border-color:var(--sage); }
+  .plan-card.featured{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .plan-tag{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage-dark); font-weight:500; }
+  .plan-card.featured .plan-tag{ color:#B7C2AE; }
+  .plan-card h3{ font-size:22px; margin:14px 0 4px; }
+  .plan-price{ font-family:'Playfair Display',serif; font-size:32px; color:var(--sage-dark); margin-bottom:14px; }
+  .plan-card.featured .plan-price{ color:var(--bg); }
+  .plan-price span{ font-family:'Inter',sans-serif; font-size:12px; color:var(--ink-soft); font-weight:400; margin-left:4px; }
+  .plan-card.featured .plan-price span{ color:#B9B9B4; }
+  .plan-card p.desc{ font-size:14px; color:var(--ink-soft); font-weight:300; margin-bottom:22px; }
+  .plan-card.featured p.desc{ color:#C7C7C2; }
+  .plan-card ul{ list-style:none; font-size:13.5px; margin-bottom:14px; flex:1; }
+  .plan-card li{ padding:8px 0; border-top:1px solid var(--line-soft); display:flex; gap:10px; align-items:flex-start; }
+  .plan-card.featured li{ border-color:rgba(248,248,248,0.1); }
+  .plan-card li:first-child{ border-top:none; }
+  .plan-excludes{ font-size:12px; color:#A99; color:#9B8C87; margin-bottom:18px; font-style:italic; }
+
+  /* ---------- SERVICIOS INDIVIDUALES ---------- */
+  .price-layout{ margin-top:60px; display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:start; }
+  .price-accordion{ display:flex; flex-direction:column; gap:12px; }
+  .price-item{
+    background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:6px 24px;
+    transition:border-color .3s;
+  }
+  .price-item[open]{ border-color:var(--sage); }
+  .price-item summary{
+    list-style:none; cursor:pointer; padding:18px 0; display:flex; justify-content:space-between; align-items:center;
+    font-family:'Playfair Display',serif; font-size:18px; gap:16px;
+  }
+  .price-item summary::-webkit-details-marker{ display:none; }
+  .price-item summary::after{
+    content:'+'; font-family:'Inter',sans-serif; font-size:20px; color:var(--sage-dark); flex-shrink:0;
+    transition:transform .35s var(--ease);
+  }
+  .price-item[open] summary::after{ transform:rotate(45deg); }
+  .price-from{ font-family:'Inter',sans-serif; font-size:13px; color:var(--sage-dark); font-weight:500; white-space:nowrap; }
+  .price-item > p{ font-size:14px; color:var(--ink-soft); font-weight:300; padding-bottom:22px; max-width:520px; }
+  .price-sub{ padding-bottom:20px; display:flex; flex-direction:column; gap:2px; }
+  .price-sub div{ display:flex; justify-content:space-between; font-size:14px; padding:8px 0; border-top:1px solid var(--line-soft); color:var(--ink-soft); }
+  .price-sub div:first-child{ border-top:none; }
+  .price-sub div span:last-child{ color:var(--ink); font-weight:500; }
+
+  .price-table-wrap{
+    background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:32px; position:sticky; top:110px;
+  }
+  .price-table-wrap h3{ font-size:19px; margin-bottom:18px; }
+  .price-table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  .price-table td{ padding:11px 0; border-top:1px solid var(--line-soft); color:var(--ink-soft); }
+  .price-table tr:first-child td{ border-top:none; }
+  .price-table td:last-child{ text-align:right; font-weight:500; color:var(--ink); white-space:nowrap; padding-left:12px; }
+
+  .price-note{
+    margin-top:48px; font-size:14px; color:var(--ink-soft); font-weight:300; max-width:640px;
+    padding:20px 26px; background:var(--bg); border-left:2px solid var(--sage); border-radius:4px;
+  }
+  .price-note strong{ color:var(--ink); font-weight:500; }
+  .plan-btn{
+    text-align:center; padding:13px; border-radius:100px; border:1px solid var(--ink); font-size:13px; font-weight:500;
+    transition:all .35s var(--ease);
+  }
+  .plan-card.featured .plan-btn{ border-color:var(--bg); }
+  .plan-btn:hover{ background:var(--sage-dark); color:#fff; border-color:var(--sage-dark); }
+
+  /* ---------- CTA FINAL ---------- */
+  .cta-final{ background:var(--ink); color:var(--bg); text-align:center; padding:150px 0; }
+  .cta-final h2{ font-size:clamp(34px,5vw,58px); max-width:700px; margin:0 auto; }
+  .cta-final h2 em{ color:var(--sage); font-style:italic; }
+  .cta-final p{ margin:24px auto 40px; color:#BFBFBA; max-width:440px; font-size:16px; font-weight:300; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--ink); color:#8A8A85; padding:50px 0 40px; border-top:1px solid rgba(248,248,248,0.08); }
+  .footer-top{ display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; }
+  .footer-logo{ font-family:'Playfair Display',serif; color:var(--bg); font-size:20px; margin-bottom:10px; }
+  footer .email{ color:var(--bg); font-size:15px; }
+  .footer-links{ display:flex; gap:26px; font-size:14px; }
+  .footer-links a{ transition:color .3s; }
+  .footer-links a:hover{ color:var(--sage); }
+  .footer-bottom{
+    margin-top:50px; padding-top:24px; border-top:1px solid rgba(248,248,248,0.08);
+    font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:940px){
+    .wrap{ padding:0 24px; }
+    .nav-links, .nav-cta{ display:none; }
+    .burger{ display:block; }
+    .hero{ min-height:auto; padding-top:110px; padding-bottom:50px; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .collage{ height:340px; margin-top:30px; }
+    .about .wrap{ grid-template-columns:1fr; gap:30px; }
+    .services-grid{ grid-template-columns:1fr; }
+    .plans-grid{ grid-template-columns:1fr; }
+    .price-layout{ grid-template-columns:1fr; gap:30px; }
+    .price-table-wrap{ position:static; }
+    .section-pad{ padding:90px 0; }
+  }
+
+  @media(max-width:600px){
+    .wrap{ padding:0 20px; }
+    header{ padding:16px 0; }
+    header.scrolled{ padding:12px 0; }
+    .logo{ font-size:17px; }
+
+    .hero{ padding-top:96px; padding-bottom:40px; }
+    .hero p.lead{ font-size:15.5px; max-width:100%; }
+    .btn-row{ flex-direction:column; align-items:stretch; gap:12px; margin-top:30px; }
+    .btn{ justify-content:center; padding:15px 22px; }
+
+    /* collage: reduced and re-balanced so nothing crowds off-screen */
+    .collage{ height:280px; margin-top:26px; }
+    .c1{ width:56%; height:190px; top:0; left:0; }
+    .c2{ width:44%; height:130px; top:14px; right:0; }
+    .c3{ width:48%; height:150px; bottom:0; left:36px; }
+    .c4{ width:38%; height:110px; bottom:16px; right:10px; }
+    .collage-card{ padding:12px; }
+    .collage-card .big{ font-size:13px; }
+
+    .section-pad{ padding:64px 0; }
+    .section-title{ max-width:100%; }
+
+    .about-mark{ font-size:80px; }
+    .about p{ font-size:15.5px; }
+    .about p:first-of-type{ font-size:18px; }
+
+    .service-card{ padding:30px 24px; }
+
+    .timeline{ padding-left:38px; }
+    .timeline-line, .timeline-fill{ left:12px; }
+    .step-dot{ left:-38px; width:26px; height:26px; font-size:11px; }
+    .step h3{ font-size:19px; }
+    .step p{ max-width:100%; }
+
+    .plan-card{ padding:32px 24px; }
+
+    .price-item summary{ flex-wrap:wrap; row-gap:6px; font-size:16px; padding:16px 0; }
+    .price-from{ font-size:12px; }
+    .price-table-wrap{ padding:24px 20px; }
+    .price-table{ font-size:13px; }
+
+
+    .cta-final{ padding:90px 0; }
+    .cta-final p{ max-width:100%; }
+
+
+    .footer-top{ flex-direction:column; align-items:flex-start; gap:22px; }
+    .footer-links{ flex-wrap:wrap; gap:18px; }
+    .footer-bottom{ flex-direction:column; align-items:flex-start; gap:8px; }
+  }
+
+  @media(max-width:380px){
+    .c1{ height:170px; }
+    .c2{ height:115px; }
+    .c3{ height:135px; }
+    .c4{ height:98px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo">ANAMZ <span>Production</span></a>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#planes">Planes</a>
+      <a href="#precios">Precios</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Solicitar cotización</a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#servicios">Servicios</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#planes">Planes</a>
+  <a href="#precios">Precios</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Estudio de branding & contenido</div>
+        <h1>Diseño marcas que <em>inspiran</em> confianza.</h1>
+        <p class="lead">Ayudo a empresas, emprendedores y marcas personales a convertir sus redes sociales en una vitrina profesional que genere confianza, atraiga clientes y fortalezca su marca.</p>
+        <div class="btn-row">
+          <a href="#servicios" class="btn btn-primary">Ver servicios</a>
+          <a href="#contacto" class="btn btn-outline">Solicitar cotización</a>
+        </div>
+      </div>
+      <div class="collage">
+        <div class="collage-card c1"><div class="tag">Branding</div><div class="big">Identidad visual completa</div></div>
+        <div class="collage-card c2"><div class="tag">Feed</div><div class="big">Diseño editorial</div></div>
+        <div class="collage-card c3"><div class="tag">Estrategia</div><div class="big">Contenido con propósito</div></div>
+        <div class="collage-card c4"><div class="tag">Reels</div><div class="big">Motion & video</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about section-pad">
+    <div class="wrap">
+      <div data-reveal>
+        <div class="about-mark">"</div>
+        <div class="about-signature">Diseño con intención,<br>no por relleno.</div>
+      </div>
+      <div data-reveal>
+        <p>Soy diseñadora y creadora de contenido especializada en branding y gestión de redes sociales.</p>
+        <p>Mi objetivo no es únicamente diseñar publicaciones, sino construir identidades visuales sólidas que ayuden a las marcas a conectar con su audiencia y transmitir profesionalismo.</p>
+        <p>Actualmente desarrollo proyectos de branding, diseño y contenido digital para negocios que desean crecer en redes sociales — combinando dirección de arte, estrategia y ejecución en un mismo lugar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="section-pad">
+    <div class="wrap">
+      <div class="kicker" data-reveal>Servicios</div>
+      <h2 class="section-title" data-reveal>Todo lo que tu marca necesita para <em>verse</em> como se merece.</h2>
+
+      <div class="services-grid" data-reveal="stagger">
+        <div class="service-card">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+          <h3>Branding</h3>
+          <ul><li>Identidad visual</li><li>Paleta de colores</li><li>Moodboard</li><li>Manual de marca</li><li>Tipografías</li><li>Feed inicial</li></ul>
+        </div>
+        <div class="service-card">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
+          <h3>Diseño para redes sociales</h3>
+          <ul><li>Posts</li><li>Carruseles</li><li>Historias</li><li>Portadas</li><li>Banners</li><li>Destacados</li></ul>
+        </div>
+        <div class="service-card">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M8 3v3M16 3v3"/></svg></div>
+          <h3>Gestión de redes sociales</h3>
+          <ul><li>Calendario mensual</li><li>Planeación</li><li>Diseño</li><li>Copys</li><li>Hashtags</li><li>Publicaciones</li></ul>
+        </div>
+        <div class="service-card">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="6" width="13" height="12" rx="2"/><path d="M16.5 10l4-2.5v9L16.5 14"/></svg></div>
+          <h3>Reels y video</h3>
+          <ul><li>Edición</li><li>Subtítulos</li><li>Guiones</li><li><strong>Motion graphics</strong><br><small>Animaciones y efectos visuales que hacen que tus videos se vean más dinámicos y profesionales.</small></li><li>TikTok</li><li>Instagram</li></ul>
+        </div>
+        <div class="service-card">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19l5-5.5 4 4L20 8"/><path d="M14 8h6v6"/></svg></div>
+          <h3>Estrategia de marca</h3>
+          <ul><li>Auditoría</li><li>Identidad</li><li>Público objetivo</li><li>Estrategia</li><li>Posicionamiento</li></ul>
+        </div>
+        <div class="service-card">
+          <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <h3>Material publicitario</h3>
+          <ul><li>Flyers</li><li>Presentaciones</li><li>Catálogos</li><li>Menús</li><li>Tarjetas</li><li>Papelería</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="process section-pad">
+    <div class="wrap">
+      <div class="kicker" data-reveal>Cómo trabajamos</div>
+      <h2 class="section-title" data-reveal>Un proceso claro, de principio a <em>lanzamiento</em>.</h2>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-fill" id="timelineFill"></div>
+
+        <div class="step"><div class="step-dot">01</div><h3>Conocemos tu marca</h3><p>Entendemos tu historia, tus valores y hacia dónde quieres llevar tu negocio.</p></div>
+        <div class="step"><div class="step-dot">02</div><h3>Definimos objetivos</h3><p>Aterrizamos metas claras y medibles para la identidad y el contenido.</p></div>
+        <div class="step"><div class="step-dot">03</div><h3>Creamos la identidad visual</h3><p>Paleta, tipografía, moodboard y manual de marca a la medida.</p></div>
+        <div class="step"><div class="step-dot">04</div><h3>Diseñamos el contenido</h3><p>Piezas, carruseles y video pensados para tu audiencia real.</p></div>
+        <div class="step"><div class="step-dot">05</div><h3>Lanzamos la estrategia</h3><p>Calendario, copys y publicación coordinada con objetivos claros.</p></div>
+        <div class="step"><div class="step-dot">06</div><h3>Acompañamiento</h3><p>Seguimiento cercano, ajustes y crecimiento sostenido en el tiempo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes" class="section-pad">
+    <div class="wrap">
+      <div class="kicker" data-reveal>Planes</div>
+      <h2 class="section-title" data-reveal>Un plan para cada <em>etapa</em> de tu marca.</h2>
+
+      <div class="plans-grid" data-reveal="stagger">
+        <div class="plan-card">
+          <div class="plan-tag">Esencial</div>
+          <h3>Para comenzar</h3>
+          <div class="plan-price">$350.000 <span>COP / mes</span></div>
+          <p class="desc">Para emprendedores que quieren construir una presencia profesional en redes.</p>
+          <ul>
+            <li><strong>Diagnóstico inicial de marca</strong><br><small>Analizo el estado actual de tu marca para detectar oportunidades de mejora antes de empezar.</small></li>
+            <li><strong>Planeación mensual</strong><br><small>Organizamos el contenido del mes para que siempre sepas qué publicar.</small></li>
+            <li>8 publicaciones (posts + carruseles)</li>
+            <li>Diseño profesional</li>
+            <li><strong>Copywriting</strong><br><small>Textos persuasivos adaptados a la voz de tu marca para conectar con tu audiencia.</small></li>
+            <li>Hashtags estratégicos</li>
+            <li>Calendario de publicaciones</li>
+            <li>Entrega organizada</li>
+          </ul>
+          <p class="plan-excludes">No incluye: gestión de mensajes, publicación del contenido, reels.</p>
+          <a href="#contacto" class="plan-btn">Solicitar cotización</a>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-tag">Profesional</div>
+          <h3>Para crecer</h3>
+          <div class="plan-price">$700.000 <span>COP / mes</span></div>
+          <p class="desc">Para marcas que quieren crecer de forma constante en redes sociales.</p>
+          <ul>
+            <li>Todo lo del plan Esencial</li>
+            <li>12 publicaciones diseñadas para mantener una presencia constante</li>
+            <li>8 historias</li>
+            <li>4 portadas personalizadas para reels</li>
+            <li>4 reels con edición profesional</li>
+            <li>Optimización del perfil</li>
+            <li>Investigación de competencia</li>
+            <li>Estrategia + reunión mensual</li>
+          </ul>
+          <a href="#contacto" class="plan-btn">Solicitar cotización</a>
+        </div>
+        <div class="plan-card">
+          <div class="plan-tag">Premium</div>
+          <h3>Gestión completa</h3>
+          <div class="plan-price">$1.300.000 <span>COP / mes</span></div>
+          <p class="desc">Ideal para negocios que quieren delegar por completo sus redes sociales y mantener una presencia activa todos los días.</p>
+          <ul>
+            <li>Todo lo del plan Profesional</li>
+            <li>20 publicaciones</li>
+            <li>Historias ilimitadas (hasta 20/mes)</li>
+            <li>6 reels con edición profesional</li>
+            <li><strong>Motion graphics</strong><br><small>Animaciones y efectos visuales que hacen que tus videos se vean más dinámicos y profesionales.</small></li>
+            <li><strong>Diseño de campañas</strong><br><small>Planificación de campañas visuales para promocionar productos, servicios o lanzamientos.</small></li>
+            <li><strong>Gestión de publicaciones</strong><br><small>Me encargo de programar y publicar tu contenido en el momento adecuado.</small></li>
+            <li>Acompañamiento permanente · reunión semanal</li>
+          </ul>
+          <a href="#contacto" class="plan-btn">Solicitar cotización</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS INDIVIDUALES -->
+  <section id="precios" class="section-pad" style="background:var(--bg-alt);">
+    <div class="wrap">
+      <div class="kicker" data-reveal>Servicios individuales</div>
+      <h2 class="section-title" data-reveal>¿Necesitas algo <em>puntual</em>? También lo resolvemos por separado.</h2>
+
+      <div class="price-layout" data-reveal>
+        <div class="price-accordion">
+          <details class="price-item" open>
+            <summary><span>Branding</span><span class="price-from">Desde $450.000</span></summary>
+            <p>Logo, paleta de colores, tipografías, moodboard, manual básico, feed inicial y aplicaciones visuales.</p>
+          </details>
+          <details class="price-item">
+            <summary><span>Diseño para redes</span><span class="price-from">Desde $35.000</span></summary>
+            <div class="price-sub">
+              <div><span>Post individual</span><span>$35.000</span></div>
+              <div><span>Carrusel (5–8 slides)</span><span>$120.000</span></div>
+              <div><span>Historia</span><span>$20.000</span></div>
+              <div><span>Portada de destacados</span><span>$70.000</span></div>
+              <div><span>Banner Facebook</span><span>$50.000</span></div>
+              <div><span>Miniatura YouTube</span><span>$30.000</span></div>
+            </div>
+          </details>
+          <details class="price-item">
+            <summary><span>Reels</span><span class="price-from">Desde $80.000</span></summary>
+            <div class="price-sub">
+              <div><span>Edición básica</span><span>$80.000</span></div>
+              <div><span>Edición premium</span><span>$120.000</span></div>
+              <div><span>Guion + edición</span><span>$180.000</span></div>
+              <div><span>Grabación + edición</span><span>Cotización personalizada</span></div>
+            </div>
+          </details>
+          <details class="price-item">
+            <summary><span>Calendario de contenido</span><span class="price-from">Desde $180.000</span></summary>
+            <p>Incluye ideas, estrategia, fechas, tipo de publicación, objetivo y CTA para cada pieza del mes.</p>
+          </details>
+          <details class="price-item">
+            <summary><span>Copywriting</span><span class="price-from">Desde $25.000</span></summary>
+            <p>Redacción de textos para Instagram, Facebook, TikTok y LinkedIn, con tono adaptado a tu marca.</p>
+          </details>
+          <details class="price-item">
+            <summary><span>Manual de marca</span><span class="price-from">Desde $450.000</span></summary>
+            <p>Logo, colores, tipografías, aplicaciones, moodboard, usos correctos e identidad visual completa.</p>
+          </details>
+          <details class="price-item">
+            <summary><span>Auditoría</span><span class="price-from">Desde $120.000</span></summary>
+            <p>Análisis de Instagram, Facebook, TikTok, identidad visual, competencia, biografía y feed, con recomendaciones concretas.</p>
+          </details>
+          <details class="price-item">
+            <summary><span>Lanzamiento de marca</span><span class="price-from">Desde $850.000</span></summary>
+            <p>Branding, bio profesional, optimización de perfil, 9 publicaciones, 3 historias, calendario, copywriting, feed organizado y estrategia de lanzamiento. Ideal para negocios nuevos.</p>
+          </details>
+        </div>
+
+        <div class="price-table-wrap">
+          <h3>Servicios adicionales</h3>
+          <table class="price-table">
+            <tbody>
+              <tr><td>Presentaciones corporativas</td><td>$150.000</td></tr>
+              <tr><td>Catálogos digitales</td><td>$180.000</td></tr>
+              <tr><td>Flyers</td><td>$35.000</td></tr>
+              <tr><td>Tarjetas de presentación</td><td>$50.000</td></tr>
+              <tr><td>Menús digitales</td><td>$120.000</td></tr>
+              <tr><td>Portafolios</td><td>$200.000</td></tr>
+              <tr><td>Invitaciones digitales</td><td>$40.000</td></tr>
+              <tr><td>Edición de fotografías</td><td>$30.000</td></tr>
+              <tr><td>Eliminación de fondo</td><td>$20.000</td></tr>
+              <tr><td>Diseño para impresión</td><td>Cotizar</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="price-note" data-reveal><strong>Cada proyecto es único.</strong> Los valores presentados son referenciales y pueden variar según el alcance, la complejidad y los tiempos de entrega. Después de conocer tus necesidades, recibirás una propuesta personalizada.</p>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="contacto" class="cta-final">
+    <div class="wrap">
+      <h2 data-reveal>Hagamos crecer <em>tu marca</em>.</h2>
+      <p data-reveal>Estoy lista para ayudarte a construir una identidad visual que conecte con tus clientes.</p>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anamzproduction@gmail.com&su=Solicitud%20de%20propuesta%20-%20ANAMZ%20Production&body=Hola%20Ana%2C%0A%0AMe%20gustar%C3%ADa%20recibir%20una%20propuesta%20para%3A%0A%0A" target="_blank" rel="noopener" class="btn btn-primary" style="background:var(--sage); display:inline-flex;" data-reveal>Solicitar mi propuesta</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">ANAMZ Production</div>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anamzproduction@gmail.com" target="_blank" rel="noopener" class="email">anamzproduction@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ANAMZ Production. Todos los derechos reservados.</span>
+      <span>Branding · Social Media · Diseño Digital</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  try {
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  } catch(err) { console.error('header scroll error', err); }
+
+  // mobile menu
+  try {
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      burger.classList.remove('open'); mobileMenu.classList.remove('open');
+    }));
+  } catch(err) { console.error('mobile menu error', err); }
+
+  // scroll reveal — con respaldo: si algo falla, el contenido ya es visible por CSS.
+  try {
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    document.body.classList.add('reveal-ready');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Red de seguridad: si algún elemento no se revela solo (por ejemplo,
+    // quedó fuera del umbral de intersección en algunos navegadores móviles),
+    // se fuerza su aparición pasado un tiempo.
+    setTimeout(() => {
+      revealEls.forEach(el => { if(!el.classList.contains('in-view')) el.classList.add('in-view'); });
+    }, 2500);
+  } catch(err) {
+    console.error('reveal error', err);
+    document.body.classList.remove('reveal-ready');
+  }
+
+  // process timeline fill
+  try {
+    const timeline = document.getElementById('timeline');
+    const fill = document.getElementById('timelineFill');
+    const steps = document.querySelectorAll('.step');
+    const stepIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.5 });
+    steps.forEach(s => stepIO.observe(s));
+
+    window.addEventListener('scroll', () => {
+      const rect = timeline.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = rect.height;
+      let progress = (vh * 0.75 - rect.top) / total;
+      progress = Math.max(0, Math.min(1, progress));
+      fill.style.height = (progress * 100) + '%';
+    });
+  } catch(err) { console.error('timeline error', err); }
+</script>
+
+</body>
+</html>
